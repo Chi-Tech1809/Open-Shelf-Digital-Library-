@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Contact | Open Shelf</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div id="site-header"></div><main><section class="page-hero"><div class="container"><span class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span><h1>Let's start a <em>conversation.</em></h1><p>Questions, feedback or institutional enquiries? Send a message using this  contact form.</p></div></section><section class="container page-content"><div class="form-wrap"><h1>Contact Open Shelf</h1><p>Complete the details below.</p><form id="contact-form"><div class="form-group"><label>Your name</label><input required name="name" placeholder="Enter your name"></div><div class="form-group"><label>Email address</label><input required type="email" name="email" placeholder="name@example.com"></div><div class="form-group"><label>How can we help?</label><select name="topic"><option>General enquiry</option><option>Institutional access</option><option>Membership information</option><option>Technical support</option></select></div><div class="form-group"><label>Message</label><textarea required name="message" rows="5" placeholder="Write your message..."></textarea></div><button class="btn btn-primary">Send message ↗</button><p id="contact-feedback" class="form-feedback"></p></form></div></section></main><div id="site-footer"></div><script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const name = form.name.value;
+  const email = form.email.value;
+  const topic = form.topic.value;
+  const message = form.message.value;
+
+  const whatsappNumber = '2349118737894'; // <-- PUT YOUR REAL WHATSAPP NUMBER HERE
+
+  const text = `Hello Open Shelf,%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Topic:* ${encodeURIComponent(topic)}%0A*Message:* ${encodeURIComponent(message)}`;
+
+  window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+
+  document.getElementById('contact-feedback').textContent = 'Opening WhatsApp...';
+});
+</script></body></html>
